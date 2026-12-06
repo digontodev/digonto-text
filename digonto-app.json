@@ -1,0 +1,59 @@
+{
+  "slug": "digonto-text",
+  "name": "Digonto Text",
+  "version": "1.0.0",
+  "comment": "Plain text editor: tabs, line numbers, find and replace, colouring for code and config files",
+  "entry": "digonto_text.py",
+  "files": [
+    "digonto_text.py",
+    "digonto_ui.py",
+    "digonto_frame.py",
+    "assets",
+    "requirements.txt",
+    "README.txt"
+  ],
+  "requirements": "requirements.txt",
+  "check": "import PySide6.QtWidgets, PySide6.QtPrintSupport",
+  "needs_tk": false,
+  "apt": [
+    "libxcb-cursor0"
+  ],
+  "macos_min": 11,
+  "categories": "Utility;TextEditor;",
+  "keywords": "text;editor;notepad;txt;code;config;",
+  "wm_class": "digonto-text",
+  "mime": [
+    "text/plain",
+    "text/markdown",
+    "text/x-markdown",
+    "text/x-log",
+    "text/csv",
+    "text/x-python",
+    "text/x-python3",
+    "application/x-shellscript",
+    "text/x-shellscript",
+    "application/json",
+    "application/xml",
+    "text/xml",
+    "text/x-csrc",
+    "text/x-chdr",
+    "text/x-c++src",
+    "text/css",
+    "application/javascript",
+    "text/javascript",
+    "application/x-yaml",
+    "application/toml",
+    "text/x-ini",
+    "application/x-desktop",
+    "text/x-makefile",
+    "text/x-readme",
+    "text/x-changelog"
+  ],
+  "legacy": {
+    "linux": [],
+    "darwin": [],
+    "windows": []
+  },
+  "extensions": [],
+  "uti": []
+}
