@@ -1,7 +1,7 @@
 {
   "slug": "digonto-text",
   "name": "Digonto Text",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "comment": "Plain text editor: tabs, line numbers, find and replace, colouring for code and config files",
   "entry": "digonto_text.py",
   "files": [
