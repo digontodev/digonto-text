@@ -21,7 +21,7 @@ import digonto_ui as ui
 
 APP_NAME = "Digonto Text"
 SLUG = "digonto-text"
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 PAPER = "#120C28"
 INK = "#F3EAF7"
 
