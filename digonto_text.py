@@ -2,6 +2,12 @@
 
 Tabs, line numbers, find and replace (also with regular expressions), go to line, word wrap, zoom,
 simple colouring for code and config files, keeps the file's encoding and line endings. Nothing goes online."""
+try:
+    from digonto_i18n import tr as _t
+except ImportError:  # pragma: no cover
+    def _t(s):
+        return s
+
 import codecs
 import os
 import re
@@ -21,7 +27,7 @@ import digonto_ui as ui
 
 APP_NAME = "Digonto Text"
 SLUG = "digonto-text"
-VERSION = "1.0.20"
+VERSION = "1.0.21"
 PAPER = "#120C28"
 INK = "#F3EAF7"
 
@@ -293,7 +299,7 @@ class FindBar(QWidget):
         v.setSpacing(6)
         r1 = QHBoxLayout()
         self.find = QLineEdit()
-        self.find.setPlaceholderText("Find")
+        self.find.setPlaceholderText(_t("Find"))
         self.find.textChanged.connect(lambda _: self.mark())
         self.find.returnPressed.connect(lambda: self.go(True))
         r1.addWidget(self.find, 1)
@@ -301,9 +307,9 @@ class FindBar(QWidget):
             b = QPushButton(text)
             b.clicked.connect(fn)
             r1.addWidget(b)
-        self.case = QCheckBox("Match case")
-        self.word = QCheckBox("Whole words")
-        self.regex = QCheckBox("Regular expression")
+        self.case = QCheckBox(_t("Match case"))
+        self.word = QCheckBox(_t("Whole words"))
+        self.regex = QCheckBox(_t("Regular expression"))
         for c in (self.case, self.word, self.regex):
             c.toggled.connect(lambda _: self.mark())
             r1.addWidget(c)
@@ -312,7 +318,7 @@ class FindBar(QWidget):
         r1.addWidget(self.count)
         x = QPushButton("×")
         x.setFixedWidth(30)
-        x.setToolTip("Close (Esc)")
+        x.setToolTip(_t("Close (Esc)"))
         x.clicked.connect(self.close_bar)
         r1.addWidget(x)
         v.addLayout(r1)
@@ -320,7 +326,7 @@ class FindBar(QWidget):
         r2 = QHBoxLayout(self.r2)
         r2.setContentsMargins(0, 0, 0, 0)
         self.repl = QLineEdit()
-        self.repl.setPlaceholderText("Replace with")
+        self.repl.setPlaceholderText(_t("Replace with"))
         self.repl.returnPressed.connect(self.replace_one)
         r2.addWidget(self.repl, 1)
         for text, fn in (("Replace", self.replace_one), ("Replace all", self.replace_all)):
@@ -518,10 +524,10 @@ class Main(QMainWindow):
                 a.setShortcuts([QKeySequence(k) for k in (key if isinstance(key, (list, tuple)) else [key])])
             menu.addAction(a)
             return a
-        fm = mb.addMenu("File")
+        fm = mb.addMenu(_t("File"))
         act(fm, "New", self.new_tab, "Ctrl+N")
         act(fm, "Open ...", self.open_dialog, "Ctrl+O")
-        self.recent_menu = fm.addMenu("Open recent")
+        self.recent_menu = fm.addMenu(_t("Open recent"))
         self.recent_menu.aboutToShow.connect(self.fill_recent)
         fm.addSeparator()
         act(fm, "Save", self.save, "Ctrl+S")
@@ -529,18 +535,18 @@ class Main(QMainWindow):
         act(fm, "Save all", self.save_all, "Ctrl+Alt+S")
         act(fm, "Reload from disk", self.reload)
         fm.addSeparator()
-        enc = fm.addMenu("Encoding (when saving)")
+        enc = fm.addMenu(_t("Encoding (when saving)"))
         for e in ("UTF-8", "UTF-8 with BOM", "UTF-16", "Latin-1 (ISO-8859-1)", "Windows-1252"):
             enc.addAction(e, lambda e=e: self.set_encoding(e))
-        le = fm.addMenu("Line endings (when saving)")
-        le.addAction("Linux / macOS (LF)", lambda: self.set_newline("\n"))
-        le.addAction("Windows (CRLF)", lambda: self.set_newline("\r\n"))
+        le = fm.addMenu(_t("Line endings (when saving)"))
+        le.addAction(_t("Linux / macOS (LF)"), lambda: self.set_newline("\n"))
+        le.addAction(_t("Windows (CRLF)"), lambda: self.set_newline("\r\n"))
         fm.addSeparator()
         act(fm, "Print ...", self.print_it, "Ctrl+P")
         fm.addSeparator()
         act(fm, "Close tab", lambda: self.close_tab(self.tabs.currentIndex()), "Ctrl+W")
         act(fm, "Exit", self.close, "Ctrl+Q")
-        em = mb.addMenu("Edit")
+        em = mb.addMenu(_t("Edit"))
         act(em, "Undo", lambda: self.ed() and self.ed().undo(), "Ctrl+Z")
         act(em, "Redo", lambda: self.ed() and self.ed().redo(), ["Ctrl+Shift+Z", "Ctrl+Y"])
         em.addSeparator()
@@ -564,7 +570,7 @@ class Main(QMainWindow):
         act(em, "Remove spaces at line ends", self.trim_trailing)
         act(em, "Insert date and time", lambda: self.ed() and self.ed().insertPlainText(
             __import__("datetime").datetime.now().strftime("%d.%m.%Y %H:%M")), "F5")
-        vm = mb.addMenu("View")
+        vm = mb.addMenu(_t("View"))
         act(vm, "Wrap long lines", self.set_wrap, "Alt+Z", checkable=True, checked=True)
         act(vm, "Line numbers", self.set_numbers, checkable=True, checked=True)
         act(vm, "Show spaces and tabs", self.set_whitespace, checkable=True)
@@ -574,7 +580,7 @@ class Main(QMainWindow):
         act(vm, "Zoom out", lambda: self.zoom(-1), "Ctrl+-")
         act(vm, "Normal size", lambda: self.zoom(0), "Ctrl+0")
         vm.addSeparator()
-        lm = vm.addMenu("Colouring")
+        lm = vm.addMenu(_t("Colouring"))
         for lang, name in LANG_NAMES.items():
             lm.addAction(name, lambda lang=lang: self.ed() and (self.ed().set_language(lang), self.update_status()))
         ui.install_help_menu(self, APP_NAME, self.about)
@@ -596,7 +602,7 @@ class Main(QMainWindow):
         for p in ui.recent_paths(SLUG, 12):
             self.recent_menu.addAction(p, lambda p=p: self.open_path(p))
         if not self.recent_menu.actions():
-            self.recent_menu.addAction("(none yet)").setEnabled(False)
+            self.recent_menu.addAction(_t("(none yet)")).setEnabled(False)
 
     # ------------------------------------------------------------------ tabs
     def ed(self):
@@ -674,7 +680,7 @@ class Main(QMainWindow):
     def open_dialog(self):
         ed = self.ed()
         start = os.path.dirname(ed.path) if ed is not None and ed.path else os.path.expanduser("~")
-        paths, _ = QFileDialog.getOpenFileNames(self, "Open", start, "All files (*);;Text (*.txt *.md *.log *.csv)")
+        paths, _ = QFileDialog.getOpenFileNames(self, _t("Open"), start, "All files (*);;Text (*.txt *.md *.log *.csv)")
         for p in paths:
             self.open_path(p)
 
@@ -743,7 +749,7 @@ class Main(QMainWindow):
         path = ed.path
         if as_new or not path:
             start = path or os.path.join(os.path.expanduser("~"), "Untitled.txt")
-            path, _ = QFileDialog.getSaveFileName(self, "Save as", start, "All files (*)")
+            path, _ = QFileDialog.getSaveFileName(self, _t("Save as"), start, "All files (*)")
             if not path:
                 return False
         text = ed.toPlainText()
@@ -839,7 +845,7 @@ class Main(QMainWindow):
         ed = self.ed()
         if ed is None:
             return
-        n, ok = QInputDialog.getInt(self, "Go to line", f"Line (1 – {ed.blockCount()}):",
+        n, ok = QInputDialog.getInt(self, _t("Go to line"), f"Line (1 – {ed.blockCount()}):",
                                     ed.textCursor().blockNumber() + 1, 1, ed.blockCount())
         if ok:
             c = QTextCursor(ed.document().findBlockByNumber(n - 1))
