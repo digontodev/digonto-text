@@ -1,7 +1,7 @@
 {
   "slug": "digonto-text",
   "name": "Digonto Text",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "comment": "Plain text editor: tabs, line numbers, find and replace, colouring for code and config files",
   "entry": "digonto_text.py",
   "files": [
@@ -10,7 +10,9 @@
     "digonto_frame.py",
     "assets",
     "requirements.txt",
-    "README.txt"
+    "README.txt",
+    "digonto_i18n.py",
+    "i18n"
   ],
   "requirements": "requirements.txt",
   "check": "import PySide6.QtWidgets, PySide6.QtPrintSupport",
